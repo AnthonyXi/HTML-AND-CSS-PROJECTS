@@ -37,3 +37,38 @@ function displaySelectedMovieOptions() {
 function buyTickets() {
     displaySelectedMovieOptions();
 }
+
+//JQUERY
+
+//Shrinks header size when the document is scrolled down by 80 pixels
+$(document).on("scroll", function() {
+    //When the webpage is scrolled down from the top by 50px this
+    //If statement will trigger
+    if($(document).scrollTop() > 50) {
+        //Once the 50px requirment has been met add the 
+        // navbar-shrink class to the same HTML element
+        //that has the nav class
+        $(".navbar").addClass("navbar-shrink");
+        //Adjust the position of the mobile drop menu
+        //to accommodate the new height decrease
+        $("div.navbar-collapse").css("margin-top", "-6px");
+    } else {
+        //If the webpage has not been scrolled down or 
+        //is back at the top of the nav-shrink class selector
+        //Is removed from the HTML element with the new
+        //class selector
+        $(".navbar").removeClass("navbar-shrink");
+        //The margin for the drop down menu is now 
+        //;returned to its original amount
+        $("div.navbar-collapse").css("margin-top", "14px");
+    }
+});
+// Close the mobile menu when a link is clicked
+$(document).ready(function() {
+    //On click when and element contains just the nav-link class and not the dropdown-toggle and then
+    // also close when an element with the class .dropdown-item (each movie link) has been clicked
+    $(".nav-link:not(.dropdown-toggle), .dropdown-item").on("click", function() {
+        // Collapse the navbar when a link or dropdown item is clicked
+        $(".navbar-collapse").collapse("hide");
+    });
+});
