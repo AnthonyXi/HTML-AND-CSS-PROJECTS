@@ -67,7 +67,7 @@ $(document).on("scroll", function() {
 $(document).ready(function() {
     //On click when and element contains just the nav-link class and not the dropdown-toggle and then
     // also close when an element with the class .dropdown-item (each movie link) has been clicked
-    $(".nav-link:not(.dropdown-toggle), .dropdown-item").on("click", function() {
+    $(".navbar-nav").on("click", '.nav-link:not(".dropdown-toggle"), .dropdown-item', function() {
         // Collapse the navbar when a link or dropdown item is clicked
         $(".navbar-collapse").collapse("hide");
     });
